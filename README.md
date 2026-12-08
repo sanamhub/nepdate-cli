@@ -1,13 +1,28 @@
-<h1 align="center">nepdate</h1>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/sanamhub/nepdate-cli/main/docs/assets/nepdate-cli-128.png" width="128" alt="NepDate CLI logo">
+</p>
+
+<h1 align="center">nepdate-cli</h1>
 
 <p align="center">
-  The Bikram Sambat (Nepali) calendar on the command line, for people and for scripts and AI agents.
+  The Bikram Sambat (Nepali) calendar on the command line, for people, scripts and AI agents.
 </p>
 
 <p align="center">
   <a href="https://github.com/sanamhub/nepdate-cli/actions/workflows/ci.yml"><img src="https://github.com/sanamhub/nepdate-cli/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/sanamhub/nepdate-cli/releases"><img src="https://img.shields.io/github/v/release/sanamhub/nepdate-cli?sort=semver&label=release" alt="Latest release"></a>
+  <a href="docs/json.md"><img src="https://img.shields.io/badge/JSON-schema%201-informational" alt="JSON schema 1"></a>
+  <a href="#scripts-and-ai-agents"><img src="https://img.shields.io/badge/MCP-server-informational" alt="MCP server"></a>
+  <a href="docs/design.md#msrv"><img src="https://img.shields.io/badge/MSRV-1.85-informational" alt="MSRV 1.85"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
+</p>
+
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="#commands">Commands</a> ·
+  <a href="#scripts-and-ai-agents">Scripts and AI agents</a> ·
+  <a href="docs/json.md">JSON schema</a> ·
+  <a href="https://nepdate.com/">nepdate.com</a>
 </p>
 
 `nepdate` converts BS dates to AD and back, formats and parses them, prints month calendars,
@@ -175,15 +190,32 @@ cargo test
 
 Design and decisions: [`docs/design.md`](docs/design.md), [`docs/adr/`](docs/adr/README.md).
 
-## Data
+## Repository
 
-`nepdate` is built on the [`nepdate`](https://crates.io/crates/nepdate) and
-[`nepdate-patro`](https://crates.io/crates/nepdate-patro) crates. The calendar data and the
-conversion rules come from [NepDate](https://nepdate.com), which follows the C# NepDate
-library. A wrong date, holiday or tithi is a
-data issue for [sanamhub/nepdate](https://github.com/sanamhub/nepdate). The MIT licence and the
-data notice apply.
+| Path | Holds |
+|---|---|
+| `src/` | The tool; [`docs/design.md`](docs/design.md) maps the modules |
+| `tests/` | CLI tests, snapshots, and the NepDate golden vectors |
+| `skills/nepdate/` | Agent skill for assistants with a shell |
+| `docs/` | Design, JSON schema, [ADRs](docs/adr/README.md), release runbook |
+| `install.sh`, `install.ps1` | Installers |
 
-## License
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · [Code of conduct](CODE_OF_CONDUCT.md)
 
-MIT. See [LICENSE](LICENSE).
+<!-- family:start -->
+## NepDate elsewhere
+
+The same calendar, with the same answers, as libraries for [Rust](https://github.com/sanamhub/nepdate-rust), [TypeScript](https://github.com/sanamhub/nepdate-typescript), [Python](https://github.com/sanamhub/nepdate-python), [PHP](https://github.com/sanamhub/nepdate-php), [Java](https://github.com/sanamhub/nepdate-java), [Dart](https://github.com/sanamhub/nepdate-dart), [Kotlin](https://github.com/sanamhub/nepdate-kotlin), [Go](https://github.com/sanamhub/nepdate-go), [Swift](https://github.com/sanamhub/nepdate-swift), [C++](https://github.com/sanamhub/nepdate-cpp), [C](https://github.com/sanamhub/nepdate-c), [Ruby](https://github.com/sanamhub/nepdate-ruby), [Zig](https://github.com/sanamhub/nepdate-zig) and C#. Every library is listed at [nepdate.com](https://nepdate.com/).
+
+For people rather than code: [MitiBar](https://nepdate.com/mitibar/) puts today's date on the Windows, macOS and Linux desktop, and [patro.nepdate.com](https://patro.nepdate.com/) is the calendar on the web.
+<!-- family:end -->
+
+## Data and license
+
+`nepdate-cli` is built on the [`nepdate`](https://crates.io/crates/nepdate) and
+[`nepdate-patro`](https://crates.io/crates/nepdate-patro) crates and adds no calendar logic of its
+own. The calendar data and conversion rules come from [NepDate](https://nepdate.com). A wrong
+date, holiday or tithi is a data issue for [sanamhub/nepdate](https://github.com/sanamhub/nepdate).
+
+MIT ([`LICENSE`](LICENSE)); the data notice of the `nepdate` crates applies. Not affiliated with
+the Government of Nepal. Holiday data is informational.
