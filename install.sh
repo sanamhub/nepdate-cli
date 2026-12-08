@@ -7,8 +7,11 @@
 #   NEPDATE_INSTALL_DIR  where to put the binary (default: $HOME/.local/bin)
 #   NEPDATE_VERSION      a release tag such as v1.0.0 (default: the latest release)
 #   NEPDATE_DOWNLOAD_URL a mirror holding the archives and SHA256SUMS (overrides both above)
+#   NEPDATE_NO_MODIFY_PATH set to 1 to leave shell start-up files alone
 #
-# The archive is checked against the release's SHA256SUMS before anything is installed.
+# The archive is checked against the release's SHA256SUMS before anything is installed. If the
+# install directory is not on PATH, one line adding it goes into the start-up file of the user's
+# shell (zsh, bash, fish, or ~/.profile for others). Run the same command again to upgrade.
 set -eu
 
 repo="sanamhub/nepdate-cli"
@@ -75,6 +78,31 @@ install -m 755 "$tmp/nepdate-$target/nepdate" "$dir/nepdate" 2> /dev/null ||
 
 echo "Installed $("$dir/nepdate" --version) to $dir/nepdate"
 case ":$PATH:" in
-  *":$dir:"*) ;;
-  *) echo "Add $dir to your PATH to run nepdate from anywhere." ;;
+  *":$dir:"*) exit 0 ;;
 esac
+if [ -n "${NEPDATE_NO_MODIFY_PATH:-}" ]; then
+  echo "Add $dir to your PATH to run nepdate from anywhere."
+  exit 0
+fi
+
+# Appends a line to a file unless the file already has it.
+add_line() {
+  mkdir -p "$(dirname "$1")"
+  if [ ! -f "$1" ] || ! grep -qxF "$2" "$1"; then
+    printf '\n# nepdate\n%s\n' "$2" >> "$1"
+  fi
+  echo "Added $dir to PATH in $1"
+}
+
+line="export PATH=\"$dir:\$PATH\""
+case "$(basename "${SHELL:-sh}")" in
+  zsh) add_line "${ZDOTDIR:-$HOME}/.zshrc" "$line" ;;
+  bash)
+    add_line "$HOME/.bashrc" "$line"
+    # macOS terminals start login shells, which read ~/.bash_profile and not ~/.bashrc.
+    if [ "$os" = "apple-darwin" ]; then add_line "$HOME/.bash_profile" "$line"; fi
+    ;;
+  fish) add_line "${XDG_CONFIG_HOME:-$HOME/.config}/fish/conf.d/nepdate.fish" "fish_add_path \"$dir\"" ;;
+  *) add_line "$HOME/.profile" "$line" ;;
+esac
+echo "Open a new terminal to run nepdate from anywhere."

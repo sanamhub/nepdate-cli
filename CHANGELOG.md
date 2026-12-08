@@ -20,4 +20,5 @@ Built on `nepdate` 1.0.0 and `nepdate-patro` 1.0.0.
 - Bulk conversion from stdin, one date per line, with per-line errors.
 - Devanagari names and digits with `--lang ne` or `-n`.
 - An MCP server over stdio (`nepdate mcp`) with 13 read-only tools.
-- Install scripts for Linux, macOS and Windows that check the release's SHA256SUMS.
+- Install scripts for Linux, macOS and Windows that check the release's SHA256SUMS and put
+  `nepdate` on PATH.

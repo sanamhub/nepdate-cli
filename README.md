@@ -71,8 +71,15 @@ irm https://raw.githubusercontent.com/sanamhub/nepdate-cli/main/install.ps1 | ie
 ```
 
 Both download the latest release for your system, check it against the release's `SHA256SUMS`
-and install `nepdate` to `~/.local/bin` or `%LOCALAPPDATA%\Programs\nepdate`. Set
-`NEPDATE_INSTALL_DIR` to choose another folder and `NEPDATE_VERSION=v1.0.0` to pin a version.
+and install `nepdate` to `~/.local/bin` or `%LOCALAPPDATA%\Programs\nepdate`. If that folder is
+not on your PATH, they add it (your shell's start-up file, or the Windows user PATH), so
+`nepdate` runs from anywhere in a new terminal. Set `NEPDATE_INSTALL_DIR` to choose another
+folder, `NEPDATE_VERSION=v1.0.0` to pin a version, and `NEPDATE_NO_MODIFY_PATH=1` to leave PATH
+alone.
+
+To upgrade, run the same command again; `nepdate --version` shows what you have. To uninstall,
+delete the `nepdate` binary and the PATH entry the installer added (a line under `# nepdate` in
+your shell's start-up file, or the folder in the Windows user PATH).
 
 Or download an archive from [GitHub Releases](https://github.com/sanamhub/nepdate-cli/releases):
 
