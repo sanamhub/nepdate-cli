@@ -1,0 +1,11 @@
+---
+source: tests/cli.rs
+expression: "stdout(&[])"
+---
+2081-04-15 BS  Tuesday, Shrawan 15, 2081
+2024-07-30 AD
+Tithi     Dashami
+Holiday   no
+Events    Kheer Khane Din, World Day Against Human Trafficking, International Friendship Day
+Day       109 of 366, month has 32 days
+Fiscal    2081/82 Q1

@@ -1,0 +1,59 @@
+[package]
+name = "nepalidate-cli"
+version = "1.0.0"
+description = "Bikram Sambat (Nepali) calendar on the command line: convert, format, calendar, holidays, tithi, ics, MCP"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT"
+repository = "https://github.com/sanamhub/nepdate-cli"
+homepage = "https://nepdate.com"
+categories = ["command-line-utilities", "date-and-time"]
+keywords = ["nepali", "bikram-sambat", "calendar", "cli", "nepal"]
+readme = "README.md"
+# Shipped as prebuilt binaries from GitHub releases; not on crates.io (docs/design.md).
+publish = false
+
+[[bin]]
+name = "nepdate"
+path = "src/main.rs"
+
+[dependencies]
+nepdate = { version = "=1.0.0", features = ["jiff"] }
+nepdate-patro = "=1.0.0"
+clap = { version = "4.6.9", features = ["derive", "env", "wrap_help"] }
+clap_complete = "4.6.12"
+serde = { version = "1.0.229", features = ["derive"] }
+# 1.0.157 is newer than the 14-day rule allows; it fixes RUSTSEC-2026-0649 and 0650.
+serde_json = "1.0.157"
+# Same features as nepdate's jiff feature, so no system time zone code is built.
+jiff = { version = "1.0.2", default-features = false, features = ["std", "tzdb-bundle-platform", "tzdb-zoneinfo", "tzdb-concatenated"] }
+anstream = "1.0.0"
+anstyle = "1.0.14"
+unicode-width = "0.2.3"
+
+[dev-dependencies]
+assert_cmd = "2.2.2"
+insta = { version = "1.49.0", features = ["json"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+unreachable_pub = "warn"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+must_use_candidate = "allow"
+unwrap_used = "warn"
+expect_used = "warn"
+struct_excessive_bools = "allow"               # clap flag structs are bools by nature
+struct_field_names = "allow"                   # field names are JSON schema 1 keys (docs/json.md)
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+strip = true
+panic = "abort"
+opt-level = 3
+
+[profile.dev.package]
+insta.opt-level = 3

@@ -1,0 +1,14 @@
+---
+source: tests/cli.rs
+expression: "json(&[\"diff\", \"2081-04-32\", \"2081-06-01\", \"--json\"])"
+---
+{
+  "days": 1,
+  "from": "2081-04-32",
+  "months": 1,
+  "negative": false,
+  "schema": 1,
+  "to": "2081-06-01",
+  "total_days": 32,
+  "years": 0
+}

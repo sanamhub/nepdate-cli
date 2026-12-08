@@ -1,0 +1,11 @@
+---
+source: tests/cli.rs
+expression: "json(&[\"format\", \"2081-04-15\", \"dd MMMM yyyy\", \"--json\"])"
+---
+{
+  "bs": "2081-04-15",
+  "lang": "en",
+  "pattern": "dd MMMM yyyy",
+  "schema": 1,
+  "text": "15 Shrawan 2081"
+}

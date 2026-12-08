@@ -1,0 +1,31 @@
+name: Bug report
+description: A nepdate command doesn't work as documented.
+labels: [bug]
+body:
+  - type: textarea
+    id: input
+    attributes:
+      label: Command and output
+      description: The exact command you ran and what it printed. Add --json if the bug is in JSON output.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `nepdate --version`
+      placeholder: nepdate 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system and shell
+      placeholder: Windows 11, PowerShell 7

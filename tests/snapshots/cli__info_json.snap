@@ -1,0 +1,51 @@
+---
+source: tests/cli.rs
+expression: "json(&[\"info\", \"2081-01-01\", \"--json\"])"
+---
+{
+  "ad": "2024-04-13",
+  "bs": "2081-01-01",
+  "day": 1,
+  "day_of_year": 1,
+  "fiscal_year": "2080/81",
+  "long": {
+    "en": "Saturday, Baishakh 01, 2081",
+    "ne": "शनिवार, बैशाख ०१, २०८१"
+  },
+  "month": 1,
+  "month_length": 31,
+  "month_name": {
+    "en": "Baishakh",
+    "ne": "बैशाख"
+  },
+  "patro": {
+    "covered": true,
+    "events": [
+      {
+        "en": "New Year",
+        "ne": "नयाँ वर्ष"
+      },
+      {
+        "en": "Mesh Sankranti",
+        "ne": "मेष संक्रान्ति"
+      },
+      {
+        "en": "Bisket Jatra",
+        "ne": "बिस्का: जात्रा"
+      }
+    ],
+    "public_holiday": true,
+    "tithi": {
+      "en": "Panchami",
+      "ne": "पञ्चमी"
+    }
+  },
+  "quarter": 4,
+  "schema": 1,
+  "weekday": {
+    "en": "Saturday",
+    "ne": "शनिवार"
+  },
+  "year": 2081,
+  "year_length": 366
+}

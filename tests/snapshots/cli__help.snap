@@ -1,0 +1,47 @@
+---
+source: tests/cli.rs
+expression: "stdout(&[\"--help\"])"
+---
+Bikram Sambat (Nepali) calendar: convert, format, calendar, holidays, tithi
+
+Usage: nepdate [OPTIONS] [COMMAND]
+
+Commands:
+  today        Today in BS and AD, with tithi, holiday and events
+  info         Everything about one BS day (default: today)
+  to-ad        Convert BS dates to AD. Reads one date per line from stdin with no argument or `-`
+  to-bs        Convert AD dates to BS. Reads one date per line from stdin with no argument or `-`
+  format       Format a BS date with a pattern or the short and long styles
+  parse        Parse text as a BS date and print it in canonical form
+  validate     Exit 0 when every input is a valid BS date, 1 otherwise
+  cal          Month calendar with holidays marked (default: this month)
+  holidays     Public holidays in a range (default: this BS year)
+  events       Days with events in a range (default: this month)
+  next         The next public holidays
+  add          Add days, weeks, months or years to a BS date
+  diff         Days, and years, months and days, from one BS date to another
+  fy           A fiscal year (1 Shrawan to the end of Ashad) and its quarters
+  ics          iCalendar (.ics) file of holidays and events (default: this BS year)
+  completions  Shell completion script
+  mcp          Run as an MCP server over stdio, for AI agents
+  help         Print this message or the help of the given subcommand(s)
+
+Options:
+      --json           Print one JSON value (schema 1, see docs/json.md)
+      --ndjson         Print one JSON object per line
+      --lang <LANG>    Language of names and digits in text output [env: NEPDATE_LANG=] [default:
+                       en] [possible values: en, ne]
+  -n                   Short for --lang ne
+      --color <COLOR>  When to use colour [default: auto] [possible values: auto, always, never]
+      --tz <ZONE>      Time zone for "today" (IANA name); default Asia/Kathmandu
+      --lenient        Read BS dates with the lenient parser (day-month-year, month names, गते)
+      --line-buffered  Flush after each line of bulk output, for a program that sends one date and
+                       waits
+  -h, --help           Print help
+  -V, --version        Print version
+
+Dates are Bikram Sambat (BS) unless a command says AD, written like 2081-04-15 or २०८१/०४/१५.
+Supported range: BS 1901-01-01 to 2199-12-30. Patro data (tithi, holidays, events): BS 2077-01-01
+to 2084-08-20.
+
+Exit codes: 0 success, 1 invalid date, 2 usage error, 3 no patro data for the range.

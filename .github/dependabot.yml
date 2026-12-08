@@ -1,0 +1,25 @@
+version: 2
+updates:
+  # Minor and patch updates arrive as one PR per ecosystem; the cooldown gives a bad release two
+  # weeks to be pulled. The NepDate crates skip it: they ship with this tool.
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 14
+      exclude: [nepdate, nepdate-patro]
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 14
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]

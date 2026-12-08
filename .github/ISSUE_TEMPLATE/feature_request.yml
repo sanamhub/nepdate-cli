@@ -1,0 +1,20 @@
+name: Feature request
+description: Suggest a command, flag or output field.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the problem you want solved, not a solution. Calendar answers come from the
+        NepDate libraries; a new calendar rule or data change belongs in
+        [sanamhub/nepdate](https://github.com/sanamhub/nepdate).
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Who has this problem, and how often

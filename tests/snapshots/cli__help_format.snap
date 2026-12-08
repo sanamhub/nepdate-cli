@@ -1,0 +1,41 @@
+---
+source: tests/cli.rs
+expression: "stdout(&[\"format\", \"--help\"])"
+---
+Format a BS date with a pattern or the short and long styles
+
+Usage: nepdate format [OPTIONS] <DATE> [PATTERN]
+
+Arguments:
+  <DATE>     BS date
+  [PATTERN]  Pattern (see below); omit with --short or --long
+
+Options:
+      --short          Short style: numbers with a separator
+      --long           Long style: [Weekday, ]Month day[, year]
+      --order <ORDER>  Field order for --short [default: ymd] [possible values: ymd, ydm, myd, mdy,
+                       dym, dmy]
+      --sep <SEP>      Separator for --short [default: slash] [possible values: slash, backslash,
+                       dot, underscore, dash, space]
+      --no-pad         No zero padding (--short, --long)
+      --weekday        Include the weekday (--long)
+      --no-year        Leave out the year (--long)
+      --json           Print one JSON value (schema 1, see docs/json.md)
+      --ndjson         Print one JSON object per line
+      --lang <LANG>    Language of names and digits in text output [env: NEPDATE_LANG=] [default:
+                       en] [possible values: en, ne]
+  -n                   Short for --lang ne
+      --color <COLOR>  When to use colour [default: auto] [possible values: auto, always, never]
+      --tz <ZONE>      Time zone for "today" (IANA name); default Asia/Kathmandu
+      --lenient        Read BS dates with the lenient parser (day-month-year, month names, गते)
+      --line-buffered  Flush after each line of bulk output, for a program that sends one date and
+                       waits
+  -h, --help           Print help
+
+Pattern tokens: yyyy year, yy two-digit year, MMMM month name, MMM short name, MM month,
+M unpadded month, dd day, d unpadded day, 'text' literal, \x escaped character.
+Single-letter patterns: d or g (2081/04/15), D (long), s (2081-04-15).
+
+Examples: nepdate format 2081-04-15 'dd MMMM yyyy'
+          nepdate format 2081-04-15 --short --order dmy --sep dash
+          nepdate format 2081-04-15 --long --weekday -n

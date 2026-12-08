@@ -1,0 +1,15 @@
+---
+source: tests/cli.rs
+expression: "json(&[\"add\", \"2081-04-32\", \"+2m\", \"--json\"])"
+---
+{
+  "ad": "2024-10-16",
+  "amount": "+2m",
+  "bs": "2081-06-30",
+  "from": "2081-04-32",
+  "schema": 1,
+  "weekday": {
+    "en": "Wednesday",
+    "ne": "बुधवार"
+  }
+}

@@ -1,0 +1,13 @@
+---
+source: tests/cli.rs
+expression: "stdout(&[\"holidays\", \"--month\", \"2081-06\"])"
+---
+2081-06-01  2024-09-17  Tue  Vishwakarma Puja, Kanya Sankranti, Indra Jatra (Valley Holiday), National Film Day, Vastu Day, Ananta Chaturdashi Brata, Purnima Brata, World Patient Safety Day, National Science Day
+2081-06-03  2024-09-19  Thu  Constitution Day, Dwitiya Shraddha
+2081-06-09  2024-09-25  Wed  Ashtami Shraddha, Budhashtami, Gorkhakali Puja, Jitiya Festival (Women's Holiday), World Pharmacist Day
+2081-06-17  2024-10-03  Thu  Ghatasthapana Brata, Navaratri Start
+2081-06-24  2024-10-10  Thu  Fulpati, World Sight Day, World Mental Health Day
+2081-06-25  2024-10-11  Fri  Maha Ashtami Brata, Kalaratri, Maha Navami Brata, Non-Resident Nepali Day, Gorkhakali Puja
+2081-06-26  2024-10-12  Sat  Vijaya Dashami, Devi Visarjan
+2081-06-27  2024-10-13  Sun  Papankusha Ekadashi Brata, International Day for Disaster Risk Reduction
+2081-06-28  2024-10-14  Mon  Dashain Holiday

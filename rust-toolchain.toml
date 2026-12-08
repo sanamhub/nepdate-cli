@@ -1,0 +1,3 @@
+[toolchain]
+channel = "1.100"            # dev toolchain; MSRV is rust-version in Cargo.toml
+components = ["rustfmt", "clippy"]

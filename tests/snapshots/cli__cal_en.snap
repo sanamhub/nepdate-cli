@@ -1,0 +1,16 @@
+---
+source: tests/cli.rs
+expression: "stdout(&[\"cal\", \"2081\", \"1\"])"
+---
+       Baishakh 2081
+ Su  Mo  Tu  We  Th  Fr  Sa
+                          1*
+  2   3   4   5*  6   7   8
+  9  10  11  12  13  14  15
+ 16  17  18  19* 20  21  22
+ 23  24  25  26  27  28  29
+ 30  31
+AD 2024-04-13 to 2024-05-13
+01  New Year, Mesh Sankranti, Bisket Jatra
+05  Shree Ram Navami Brata
+19  International Labour Day, Budhashtami Brata, Gorkhakali Puja

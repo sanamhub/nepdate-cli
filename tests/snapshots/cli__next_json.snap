@@ -1,0 +1,31 @@
+---
+source: tests/cli.rs
+expression: "json(&[\"next\", \"--json\"])"
+---
+{
+  "days": [
+    {
+      "ad": "2024-08-04",
+      "bs": "2081-04-20",
+      "days_away": 5,
+      "events": [
+        {
+          "en": "Bhoto Jatra (Valley Holiday)",
+          "ne": "भोटो जात्रा (उपत्यका विदा)"
+        }
+      ],
+      "public_holiday": true,
+      "tithi": {
+        "en": "Aunsi",
+        "ne": "औंसी"
+      },
+      "weekday": {
+        "en": "Sunday",
+        "ne": "आइतवार"
+      }
+    }
+  ],
+  "from": "2081-04-15",
+  "schema": 1,
+  "to": "2081-04-20"
+}

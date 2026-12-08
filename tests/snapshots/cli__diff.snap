@@ -1,0 +1,5 @@
+---
+source: tests/cli.rs
+expression: "stdout(&[\"diff\", \"2081-01-01\", \"2082-04-15\"])"
+---
+474 days (1 year 3 months 14 days)
