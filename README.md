@@ -202,7 +202,7 @@ Design and decisions: [`docs/design.md`](docs/design.md), [`docs/adr/`](docs/adr
 | Path | Holds |
 |---|---|
 | `src/` | The tool; [`docs/design.md`](docs/design.md) maps the modules |
-| `tests/` | CLI tests, snapshots, and the NepDate golden vectors |
+| `tests/` | CLI tests, snapshots, and the NepDate shared test data |
 | `skills/nepdate/` | Agent skill for assistants with a shell |
 | `docs/` | Design, JSON schema, [ADRs](docs/adr/README.md), release runbook |
 | `install.sh`, `install.ps1` | Installers |
